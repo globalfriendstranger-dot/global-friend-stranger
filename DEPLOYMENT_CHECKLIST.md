@@ -1,0 +1,13 @@
+# Launch checklist
+- [ ] Set strong JWT_SECRET and admin password.
+- [ ] Configure SMTP and verify email OTP delivery.
+- [ ] Configure Twilio Verify and verify phone OTP delivery.
+- [ ] Use HTTPS and secure host secrets.
+- [ ] Add real age assurance for adults-only access.
+- [ ] Complete admin frontend and friend messaging.
+- [ ] Add rate limits per account/IP and bot protection.
+- [ ] Run security and privacy review.
+- [ ] Publish Terms, Privacy Policy, Community Guidelines and deletion process.
+- [ ] Test gender fallback with two mutually compatible test accounts.
+- [ ] Test block, report, suspension and admin audit flows.
+- [ ] Configure persistent backups and monitoring.

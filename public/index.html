@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827">
+<title>Global Friend Stranger</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+<header class="topbar"><div class="brand-mark">GF</div><div class="brand-copy"><b>Global Friend Stranger</b><small>Meet Strangers. Make Friends.</small></div><button id="logout" class="mini-btn ghost hidden">Log out</button></header>
+<section id="auth" class="panel auth-panel">
+<section id="trustGate" class="gfs-trust-gate hidden"><div class="gfs-gate-logo">🛡️</div><div class="gfs-gate-brand">GFS TRUST GATE</div><div class="gfs-gate-tag">YOUR PRIVACY. YOUR IDENTITY.</div><div class="gfs-gate-card"><h3>আপনার তথ্য কেন সংরক্ষণ করা হয়?</h3><p>অ্যাকাউন্ট তৈরি, একই ইমেইল বা নম্বর দিয়ে একাধিক অ্যাকাউন্ট প্রতিরোধ এবং পাসওয়ার্ড ভুলে গেলে অ্যাকাউন্ট পুনরুদ্ধারের জন্য আপনার তথ্য সংরক্ষিত থাকবে।</p><h4>Why Do We Store Your Information?</h4><p>Your information is stored for account creation, preventing duplicate accounts using the same email or phone number, and account recovery if you forget your password.</p></div><div class="gfs-gate-card"><h3>🔒 ব্যক্তিগত গোপনীয়তা | Personal Privacy</h3><p>অন্য কোনো ব্যবহারকারী আপনার ব্যক্তিগত তথ্য দেখতে পারবে না।</p><p>No other user can view your personal information.</p></div><div class="gfs-gate-card gfs-id-card"><h3>GFS ID — YOUR UNIQUE IDENTITY</h3><p>আপনি অন্যদের GFS ID দেখতে পারবেন এবং অন্যরাও আপনার GFS ID দেখতে পারবে।</p><p>You can see other users GFS IDs, and they can see your GFS ID too.</p><strong>GFS ID ছাড়া অন্য কোনো ব্যক্তিগত তথ্য ব্যবহারকারীরা দেখতে পারবে না।</strong><p>Apart from your GFS ID, no other personal information will be visible to other users.</p></div><div class="gfs-gate-footer"><h3>READY TO CONNECT?</h3><p>নতুন বন্ধুত্বের যাত্রা শুরু করুন!</p><p>Start your journey of friendship!</p><button type="button" id="trustAgree" class="main-btn">✓ OK, I AGREE</button><button type="button" id="trustBack" class="soft-btn">Back to Login</button><small>সম্মতি দিয়ে Registration-এ এগিয়ে যান<br>Agree and Continue to Registration</small></div></section><div class="tabs"><button id="showLogin" class="tab active">Log in</button><button id="showSignup" class="tab">Create account</button></div>
+<form id="login"><div class="eyebrow">WELCOME BACK</div><h1>Meet the world.</h1><p class="subtext">Sign in to find someone new to talk to.</p>
+<label>Email<input id="le" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<span class="password-wrap"><input id="lp" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" data-target="lp" aria-label="Show password">👁</button></span></label>
+<button class="main-btn" type="submit">Log in <span>→</span></button><button type="button" id="showForgot" class="soft-btn">Forgot Password?</button></form>
+<form id="forgotPassword" class="hidden"><div class="eyebrow">ACCOUNT RECOVERY</div><h1>Reset password</h1><p class="subtext">Enter your email to receive a 6-digit reset code.</p><label>Email address<input id="resetEmail" type="email" autocomplete="email" required></label><button type="button" id="requestResetCode" class="soft-btn">Send reset code</button><label>6-digit reset code<input id="resetCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label><label>New password<span class="password-wrap"><input id="resetPassword" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="password-toggle" data-target="resetPassword" aria-label="Show password">👁</button></span></label><label>Confirm new password<span class="password-wrap"><input id="resetPassword2" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="password-toggle" data-target="resetPassword2" aria-label="Show password">👁</button></span></label><p class="field-note">Use at least 8 characters, including an English letter, a number and a special character.</p><button class="main-btn" type="submit">Reset password</button><button type="button" id="backToLogin" class="soft-btn">Back to Login</button></form>
+<form id="signup" class="hidden"><div class="eyebrow">JOIN THE COMMUNITY</div><h1>Create your account</h1><p class="subtext">A few details and you are ready to meet the world.</p>
+<label>Full name<input id="name" maxlength="80" autocomplete="name" required></label>
+<div class="two"><label>Country<input id="countrySearch" type="search" placeholder="Search country name"><select id="country" required><option value="">Loading countries…</option></select></label><label>Gender<select id="gender" required><option value="Male">Male</option><option value="Female">Female</option><option value="Third Gender">Third Gender</option></select></label></div>
+<label>Date of birth<input id="birthDate" type="date" required></label><p class="field-note">You must be at least 18 years old. Your age will not appear on your public profile.</p>
+<label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="button" id="emailOtp" class="soft-btn">Send email verification code</button></label>
+<label>Email verification code<input id="eo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" required></label>
+<label>Phone number</label><input id="dialSearch" type="search" placeholder="Search country or calling code"><div class="phone-row"><select id="dialCode" aria-label="Country calling code"><option value="">Code</option></select><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" required></div>
+<p class="field-note">Phone number is required. SMS verification is not required.</p>
+<label>Password<span class="password-wrap"><input id="pw" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="password-toggle" data-target="pw" aria-label="Show password">👁</button></span></label><p class="field-note">Use at least 8 characters, including an English letter, a number and a special character.</p>
+<label>Confirm password<span class="password-wrap"><input id="pw2" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="password-toggle" data-target="pw2" aria-label="Show password">👁</button></span></label>
+<button class="main-btn" type="submit">Create account <span>→</span></button>
+</form><p id="msg" role="status" aria-live="polite"></p>
+</section>
+<section id="app" class="hidden">
+<div class="welcome-card"><div><div class="eyebrow">YOUR GLOBAL COMMUNITY</div><h1 id="welcome">Welcome</h1><p id="uid" class="subtext"></p></div><div class="globe">◎</div></div>
+<nav class="nav-pills"><button class="nav-item active" data-view="home">Home</button><button class="nav-item" data-view="find">Find Friend</button><button class="nav-item" data-view="friends">Friends</button><button class="nav-item" data-view="messages">Messages</button><button class="nav-item" data-view="notifications">Notifications</button><button class="nav-item" data-view="profile">Profile</button></nav>
+<section id="homeView" class="panel view"><div class="eyebrow">READY WHEN YOU ARE</div><h2>Someone new is one tap away.</h2><p class="subtext">Meet people from around the world. No gender filters — just start a conversation.</p><button id="homeFind" class="find-btn"><span class="find-icon">✦</span> Find Friend</button><div class="gfs-search"><h3>Find someone by GFS ID</h3><input id="gfsSearchInput" type="search" placeholder="Enter GFS-00000"><button id="gfsSearchBtn">Search</button><div id="gfsSearchResult"></div></div></section>
+<section id="findView" class="panel view hidden"><div class="eyebrow">RANDOM TEXT CHAT</div><h2>Find a new friend</h2><p class="subtext">Choose a country or meet someone from anywhere.</p><label class="country-filter-label">Country filter<input id="filterSearch" type="search" placeholder="Search country name"><select id="filterCountry"><option value="All Countries">All Countries</option></select></label>
+<div id="chatStatus" class="chat-status">Not connected</div><div id="peerCard" class="peer-card hidden"><div class="peer-avatar">◎</div><div><b id="peerName">Stranger</b><small id="peerCountry"></small></div><button id="addFriend" class="icon-action" title="Send friend request">＋</button></div>
+<div id="messages" class="messages"></div><div class="send-row"><input id="message" placeholder="Write a message…" maxlength="2000"><button id="send" class="send-btn" aria-label="Send message">➤</button></div>
+<div class="chat-actions"><button id="next" class="pill-btn next-btn">↻ <span>Next</span></button><button id="end" class="pill-btn end-btn">× <span>End Chat</span></button></div>
+<button id="find" class="find-btn compact-find"><span class="find-icon">✦</span> Find Friend</button></section>
+<section id="friendsView" class="panel view hidden"><div class="eyebrow">YOUR CONNECTIONS</div><h2>Friends</h2><p class="subtext">Your accepted friends will appear here.</p><div id="friendList" class="empty-state">No friends yet.</div></section>
+<section id="messagesView" class="panel view hidden"><div class="eyebrow">PRIVATE CONVERSATIONS</div><h2>Messages</h2><p class="subtext">Your friend conversations will appear here.</p><div class="empty-state">No messages yet.</div></section>
+<section id="notificationsView" class="panel view hidden"><div class="eyebrow">UPDATES</div><h2>Notifications</h2><p class="subtext">Friend requests and account updates will appear here.</p><div id="requestList" class="empty-state">No new notifications.</div></section>
+
+<section id="friendChatView" class="panel view hidden">
+  <div class="friend-chat-top">
+    <button id="friendChatBack" class="pill-btn">← Friends</button>
+    <div>
+      <div class="eyebrow">PRIVATE FRIEND CHAT</div>
+      <h2 id="friendChatTitle">Friend</h2>
+      <small id="friendChatCountry" class="subtext"></small>
+    </div>
+  </div>
+  <label class="theme-label">Your chat theme
+    <select id="friendChatTheme">
+      <option value="default">Default Blue</option>
+      <option value="neon-cyber">Neon Cyber</option>
+      <option value="nature-green">Nature Green</option>
+      <option value="love-pink">Love Pink</option>
+      <option value="gold-royal">Gold Royal</option>
+      <option value="ocean-blue">Ocean Blue</option>
+      <option value="galaxy-purple">Galaxy Purple</option>
+    </select>
+  </label>
+  <div id="friendChatMessages" class="messages friend-chat-messages"></div>
+  <div class="send-row">
+    <input id="friendChatInput" maxlength="2000" placeholder="Write a private message…">
+    <button id="friendChatSend" class="send-btn" aria-label="Send private message">➤</button>
+  </div>
+  <p class="field-note">Only you and your accepted friend can see this conversation. Your theme choice changes only your own screen.</p>
+</section>
+
+
+<section id="adminView" class="panel view hidden">
+ <div class="eyebrow">SECURE ADMINISTRATION</div>
+ <h2>Admin Dashboard</h2>
+ <p class="subtext">Manage Global Friend Stranger users and settings.</p>
+
+ <div class="admin-stats">
+  <div class="admin-stat"><small>Total Users</small><b id="adminTotal">—</b></div>
+  <div class="admin-stat"><small>Online Connections</small><b id="adminOnline">—</b></div>
+  <div class="admin-stat"><small>Open Reports</small><b id="adminReports">—</b></div>
+ </div>
+
+ <div class="admin-card">
+  <h3>Advertisement Control</h3>
+  <p class="subtext">Advertisement system ON/OFF control.</p>
+  <label class="admin-toggle">
+   <input id="adminAdsEnabled" type="checkbox">
+   <span>Enable advertisements</span>
+  </label>
+  <p id="adminAdsStatus" class="field-note">Loading…</p>
+ </div>
+
+ <div class="admin-card">
+  <h3>All Registered Users</h3>
+  <p class="subtext">Private account information visible to Admin only.</p>
+  <input id="adminUserSearch" type="search" placeholder="Search name, GFS ID, email or phone">
+  <div class="admin-user-filters">
+   <select id="adminCountryFilter"><option value="">All Countries</option></select>
+   <select id="adminGenderFilter"><option value="">All Genders</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
+   <select id="adminStatusFilter"><option value="">All Account Statuses</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="banned">Banned</option></select>
+  </div>
+  <p id="adminUserCount" class="field-note"></p>
+  <div id="adminUsers" class="admin-list">Loading users…</div>
+ </div>
+
+ <div class="admin-card">
+  <h3>User Reports</h3>
+  <div id="adminReportList" class="admin-list">Loading reports…</div>
+ </div>
+
+ <div class="admin-card">
+  <h3>Admin Activity Log</h3>
+  <div id="adminActivity" class="admin-list">Loading activity…</div>
+ </div>
+</section>
+
+<section id="profileView" class="panel view hidden"><div class="eyebrow">YOUR ACCOUNT</div><h2>My Profile</h2><div class="profile-row"><span>GFS ID</span><b id="profileId"></b></div><div class="profile-row"><span>Real Name</span><b id="profileName"></b></div><div class="profile-row"><span>Country</span><b id="profileCountry"></b></div><div class="profile-row"><span>Gender</span><b id="profileGender"></b></div><div class="profile-row"><span>Date of Birth</span><b id="profileDob"></b></div><div class="profile-row"><span>Email</span><b id="profileEmail"></b></div><div class="profile-row"><span>Phone</span><b id="profilePhone"></b></div><div class="profile-row"><span>Accepted Friends</span><b id="profileFriendCount">0</b></div><h3>My Bio</h3><textarea id="profileBio" maxlength="300" placeholder="Write something about yourself (max 300 characters)"></textarea><button id="saveBioBtn" class="find-btn">Save Bio</button><p id="profileMessage" class="field-note"></p><p class="field-note">Your personal details are private. Password is never displayed.</p></section>
+</section>
+</main><script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
