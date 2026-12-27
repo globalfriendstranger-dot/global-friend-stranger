@@ -11,6 +11,9 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@isodb/countries": "^0.1.0",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",

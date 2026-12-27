@@ -1,0 +1,12 @@
+{
+  "appId": "com.globalfriendstranger.app",
+  "appName": "Global Friend Stranger",
+  "webDir": "public",
+  "server": {
+    "url": "https://global-friend-stranger.onrender.com",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#111827"
+  }
+}
