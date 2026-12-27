@@ -27,23 +27,27 @@ jobs:
         shell: bash
         run: |
           set -e
-          SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
-            echo "ERROR: Android SDK manager not found"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found"
             exit 1
           fi
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           set +e
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
           STATUS=${PIPESTATUS[1]}
           set -e
           if [ "$STATUS" -ne 0 ]; then
-            echo "ERROR: Android SDK license acceptance failed"
             exit "$STATUS"
           fi
 
       - name: Install Android SDK packages
+        shell: bash
         run: |
-          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-37" "build-tools;37.0.0"
+          set -e
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          test -n "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-37" "build-tools;37.0.0"
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
